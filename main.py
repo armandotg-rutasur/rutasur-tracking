@@ -1,5 +1,5 @@
-"""RutaSur Tracking: API de rastreo de envíos de RutaSur Courier (caso ficticio)."""
-
+"""RutaSur Tracking: API de rastreo de envíos de RutaSur Courier (caso ficticio).
+"""
 import json
 import re
 from datetime import datetime, timedelta, timezone
@@ -10,7 +10,6 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 app = FastAPI(title="RutaSur Tracking")
-
 RUTA_DATOS = Path(__file__).parent / "datos" / "envios.json"
 ENVIOS = json.loads(RUTA_DATOS.read_text(encoding="utf-8"))
 
@@ -34,7 +33,6 @@ class Evento(BaseModel):
 @app.get("/health")
 def health():
     return {"estado": "ok"}
-
 
 @app.get("/envios/{codigo}")
 def consultar_envio(codigo: str):
